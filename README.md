@@ -1,4 +1,27 @@
-# 🧾 AI Fatura Denetçisi
+# 🧾 AI Fatura Denetçisi / AI Invoice Auditor
+
+[![CI](https://github.com/preptyH/ai-fatura-denetci/actions/workflows/ci.yml/badge.svg)](https://github.com/preptyH/ai-fatura-denetci/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+## English
+
+**What it solves:** accounting teams receive hundreds of invoices (CSV / Excel / text PDF) and spot-check them by hand.
+This tool audits a whole list automatically and flags: wrong VAT rate or VAT amount, totals that do not add up,
+duplicate invoices, line items that do not sum to the net amount, impossible due dates and unusually large amounts
+(per-supplier robust z-score using median/MAD, so outliers cannot hide by inflating their own statistics).
+Optionally a Gemini model explains the findings in plain language; without an API key it falls back to a rule-based summary.
+
+**Run it:** `pip install -r requirements.txt`, then `streamlit run app.py` (sample data is included; `python ornek_uret.py` regenerates it).
+**Tests:** `pytest -q` — 25 tests, including an end-to-end check that every deliberately planted error in the sample data is caught.
+**Architecture:** `app.py` (Streamlit UI) → `denetci/io.py` (CSV/Excel/PDF loading and validation) → `denetci/checks.py`
+(pure rule functions, one per control) → optional `denetci/llm.py` (Gemini explanation, never required).
+All sample data is synthetic (company names carry a "(SAHTE)" marker).
+**Limits:** a rule-based pre-audit, not a substitute for a professional auditor; VAT rates follow current Turkish rates (`GECERLI_KDV` in `denetci/checks.py`).
+
+## Türkçe
+
+**Ne çözer:** Muhasebe ekipleri yüzlerce faturayı elle örnekleme ile kontrol eder; bu araç listeyi bütünüyle denetleyip KDV, toplam, mükerrer, kalem, vade ve olağan dışı tutar hatalarını yakalar.
+**Mimari:** `app.py` (Streamlit arayüz) → `denetci/io.py` (okuma/doğrulama) → `denetci/checks.py` (kontrol başına saf fonksiyon) → opsiyonel `denetci/llm.py` (Gemini açıklaması).
 
 Fatura listelerini (CSV / Excel / PDF) otomatik denetleyen, Python + Streamlit ile yazılmış küçük bir araç.
 İsteğe bağlı olarak bulguları **Gemini** ile Türkçe yorumlar; API anahtarı yoksa kural tabanlı özetle çalışmaya devam eder.
